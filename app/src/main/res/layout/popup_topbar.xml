@@ -63,6 +63,31 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/popup_sort"
+        android:clickable="true"
+        android:focusable="true"
+        android:padding="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:src="@drawable/px_sort"
+            android:contentDescription="@string/sort_by"
+            style="@style/Icon24" />
+
+        <TextView
+            android:text="@string/sort_by"
+            android:layout_marginStart="12dp"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="@dimen/text"
+            android:textColor="@color/foreground" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/popup_settings"
         android:clickable="true"
         android:focusable="true"

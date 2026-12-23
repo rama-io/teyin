@@ -6,8 +6,38 @@ import android.os.Environment
 import android.os.StatFs
 import com.rama.teyin.R
 import java.io.File
+import java.util.Locale
 
 typealias FsEntry = FsNode
+
+enum class FileSort {
+    NAME,
+    MODIFIED,
+    SIZE,
+    TYPE;
+
+    companion object {
+        fun fromStoredValue(value: String?): FileSort =
+            entries.firstOrNull { it.name == value } ?: NAME
+    }
+}
+
+internal fun sortEntries(entries: List<FsNode>, sort: FileSort): List<FsNode> {
+    val keyComparator: Comparator<FsNode> = when (sort) {
+        FileSort.NAME -> compareBy { it.name.lowercase(Locale.ROOT) }
+        FileSort.MODIFIED -> compareByDescending<FsNode> { it.lastModified }
+            .thenBy { it.name.lowercase(Locale.ROOT) }
+        FileSort.SIZE -> compareByDescending<FsNode> { it.size }
+            .thenBy { it.name.lowercase(Locale.ROOT) }
+        FileSort.TYPE -> compareBy<FsNode> { it.extension }
+            .thenBy { it.name.lowercase(Locale.ROOT) }
+    }
+    return entries.sortedWith(
+        compareBy<FsNode> { !it.isDirectory }
+            .then(keyComparator)
+            .thenBy { it.name }
+    )
+}
 
 class FileManager {
 

@@ -24,6 +24,11 @@
     <string name="btn_continue">Continue</string>
     <!-- Checkbox -->
     <string name="checkbox_show_hidden_files">Show hidden files</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name (A-Z)</string>
+    <string name="sort_date_modified">Date modified (newest first)</string>
+    <string name="sort_size">Size (largest first)</string>
+    <string name="sort_type">Type (A-Z)</string>
 
     <!-- ContextMenu -->
     <string name="ctxmenu_rename">Rename</string>

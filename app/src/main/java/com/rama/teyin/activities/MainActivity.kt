@@ -32,6 +32,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.PopupWindow
+import android.widget.RadioGroup
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
@@ -45,9 +46,11 @@ import com.rama.teyin.adapters.FileListAdapter
 import com.rama.teyin.managers.DocumentNode
 import com.rama.teyin.managers.FileManager
 import com.rama.teyin.managers.FileNode
+import com.rama.teyin.managers.FileSort
 import com.rama.teyin.managers.FsNode
 import com.rama.teyin.managers.SharedUriNode
 import com.rama.teyin.managers.TaskRunner
+import com.rama.teyin.managers.sortEntries
 import com.rama.teyin.managers.totalSize
 import com.rama.teyin.managers.PrefsManager as BohioPrefsManager
 import com.rama.bohio.managers.ThemeManager
@@ -259,6 +262,12 @@ class MainActivity : CsActivity() {
                 )
                 popup.dismiss()
                 refreshList()
+            }
+
+            popupView.findViewById<View>(R.id.popup_sort).setOnClickListener {
+                it.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+                popup.dismiss()
+                showSortDialog()
             }
 
             popupView.findViewById<View>(R.id.popup_settings).setOnClickListener {
@@ -798,6 +807,37 @@ class MainActivity : CsActivity() {
         showPasteBarIfReady()
     }
 
+    private fun showSortDialog() {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_sort, null)
+        ThemeManager.applyTheme(this, dialogView)
+
+        val sortIds = mapOf(
+            FileSort.NAME to R.id.sort_name,
+            FileSort.MODIFIED to R.id.sort_date_modified,
+            FileSort.SIZE to R.id.sort_size,
+            FileSort.TYPE to R.id.sort_type
+        )
+        val sortGroup = dialogView.findViewById<RadioGroup>(R.id.sort_group)
+        sortGroup.check(sortIds.getValue(prefs.getFileSort()))
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(dialogView)
+            .create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        sortGroup.setOnCheckedChangeListener { _, checkedId ->
+            val sort = sortIds.entries.firstOrNull { it.value == checkedId }?.key
+                ?: return@setOnCheckedChangeListener
+            if (sort == prefs.getFileSort()) return@setOnCheckedChangeListener
+            prefs.setFileSort(sort)
+            dialog.dismiss()
+            refreshList()
+        }
+        dialogView.findViewById<View>(R.id.sort_cancel).setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
+    }
+
     private fun refreshList() {
         if (!fileSystemReady) return
 
@@ -815,6 +855,7 @@ class MainActivity : CsActivity() {
         }
 
         val showHidden = prefs.getBoolean(BohioPrefsManager.FileKeys.SHOW_HIDDEN_FILES, false)
+        val sort = prefs.getFileSort()
         val query = currentSearchQuery
         val queryId = ++activeRefreshId
         val targetNode = fileManager.currentNode
@@ -833,7 +874,7 @@ class MainActivity : CsActivity() {
 
         runBackgroundTask(
             task = {
-                targetNode.listChildren(query, showHidden)
+                sortEntries(targetNode.listChildren(query, showHidden), sort)
             },
             onError = {
                 if (queryId != activeRefreshId || targetNode.path != fileManager.currentNode.path) {

@@ -23,6 +23,11 @@
     <string name="btn_continue">Devam Et</string>
     <!-- Checkbox -->
     <string name="checkbox_show_hidden_files">Gizli dosyaları göster</string>
+    <string name="sort_by">Sırala</string>
+    <string name="sort_name">Ad (A-Z)</string>
+    <string name="sort_date_modified">Değiştirilme tarihi (en yeni önce)</string>
+    <string name="sort_size">Boyut (en büyük önce)</string>
+    <string name="sort_type">Tür (A-Z)</string>
 
     <!-- ContextMenu -->
     <string name="ctxmenu_rename">Yeniden Adlandır</string>

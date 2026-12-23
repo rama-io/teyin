@@ -13,11 +13,19 @@ class PrefsManager private constructor(context: Context) : BohioPrefsManager(con
     object FileKeys {
         const val FAVORITE_DIRS = "file:favorite_dirs"
         const val SHOW_HIDDEN_FILES = "file:show_hidden"
+        const val FILE_SORT = "file:sort"
     }
 
     // Local InitPrefs
     override fun applyAppDefaults(editor: SharedPreferences.Editor) {
         editor.putBoolean(FileKeys.SHOW_HIDDEN_FILES, true)
+    }
+
+    fun getFileSort(): FileSort =
+        FileSort.fromStoredValue(prefs.getString(FileKeys.FILE_SORT, null))
+
+    fun setFileSort(sort: FileSort) {
+        prefs.edit().putString(FileKeys.FILE_SORT, sort.name).apply()
     }
 
     fun getFavoriteDirs(): List<String> {
