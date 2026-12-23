@@ -45,6 +45,7 @@
     <string name="toast_storage_no_longer_available">Storage is no longer available</string>
     <string name="toast_select_one_to_rename">Select exactly one item to rename</string>
     <string name="toast_navigate_and_paste">Navigate to destination and paste</string>
+    <string name="toast_share_no_file">No file to save</string>
     <string name="toast_no_app_to_open">No app can open this file</string>
     <string name="toast_storage_permission_required">Storage permission required</string>
     <string name="dir_label_root">Root</string>

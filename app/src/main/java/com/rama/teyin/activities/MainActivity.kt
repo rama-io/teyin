@@ -4,6 +4,7 @@ import android.Manifest
 import android.animation.AnimatorSet
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import android.animation.ObjectAnimator
 import android.app.AlertDialog
 import android.content.Intent
@@ -45,6 +46,7 @@ import com.rama.teyin.managers.DocumentNode
 import com.rama.teyin.managers.FileManager
 import com.rama.teyin.managers.FileNode
 import com.rama.teyin.managers.FsNode
+import com.rama.teyin.managers.SharedUriNode
 import com.rama.teyin.managers.TaskRunner
 import com.rama.teyin.managers.totalSize
 import com.rama.teyin.managers.PrefsManager as BohioPrefsManager
@@ -296,12 +298,56 @@ class MainActivity : CsActivity() {
     }
 
     private fun handleIncomingIntent(intent: Intent?) {
-        val data = intent?.data ?: return
+        if (intent == null) return
+        when (intent.action) {
+            Intent.ACTION_SEND, Intent.ACTION_SEND_MULTIPLE -> {
+                handleSharedIntent(intent)
+                return
+            }
+        }
+
+        val data = intent.data ?: return
         val path = data.path ?: return
         val target = File(path)
         if (target.isDirectory) {
             fileManager.enterAbsolute(target)
             if (fileSystemReady) refreshList()
+        }
+    }
+
+    private fun handleSharedIntent(intent: Intent) {
+        val uris = linkedSetOf<Uri>()
+        if (intent.action == Intent.ACTION_SEND) {
+            IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                ?.takeIf { it.scheme == "content" }
+                ?.let(uris::add)
+        } else {
+            IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
+                ?.filter { it.scheme == "content" }
+                ?.let(uris::addAll)
+        }
+        intent.clipData?.let { clip ->
+            for (i in 0 until clip.itemCount) {
+                clip.getItemAt(i).uri
+                    ?.takeIf { it.scheme == "content" }
+                    ?.let(uris::add)
+            }
+        }
+
+        if (uris.isEmpty()) {
+            Toast.makeText(this, R.string.toast_share_no_file, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        clipboard = uris.map { SharedUriNode(applicationContext, it) }
+        clipboardMode = ClipboardMode.COPY
+        Toast.makeText(this, R.string.toast_navigate_and_paste, Toast.LENGTH_SHORT).show()
+        showPasteBarIfReady()
+    }
+
+    private fun showPasteBarIfReady() {
+        if (fileSystemReady && clipboard != null) {
+            exitSelectionMode()
         }
     }
 
@@ -737,6 +783,7 @@ class MainActivity : CsActivity() {
         if (fileManager.currentNode is DocumentNode) {
             fileSystemReady = true
             refreshList()
+            showPasteBarIfReady()
             return
         }
         val primaryRoot = Environment.getExternalStorageDirectory().absolutePath
@@ -748,6 +795,7 @@ class MainActivity : CsActivity() {
         }
         fileSystemReady = true
         refreshList()
+        showPasteBarIfReady()
     }
 
     private fun refreshList() {
@@ -960,6 +1008,10 @@ class MainActivity : CsActivity() {
                     }
                     0 -> {
                         clipboard = null
+                        val action = intent?.action
+                        if (action == Intent.ACTION_SEND || action == Intent.ACTION_SEND_MULTIPLE) {
+                            setIntent(Intent())
+                        }
                         pasteBtn.visibility = View.GONE
                         if (menuBar.visibility == View.VISIBLE && !adapter.isSelectionMode) {
                             menuBar.visibility = View.GONE
