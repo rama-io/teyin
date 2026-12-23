@@ -221,19 +221,8 @@ class MainActivity : CsActivity() {
         directoryList = findViewById(R.id.directory_list)
         addToFavoritesBtn = findViewById(R.id.add_to_favorites_button)
 
-        directoriesButton.setOnClickListener {
-            showDirs = !showDirs
-            if (showDirs) {
-                it.setBackgroundColor(resources.getColor(BohioR.color.bg_2))
-                directoriesFragment.visibility = View.VISIBLE
-                filesFragment.visibility = View.GONE
-                refreshFavorites()
-            } else {
-                it.setBackgroundColor(Color.TRANSPARENT)
-                directoriesFragment.visibility = View.GONE
-                filesFragment.visibility = View.VISIBLE
-            }
-        }
+        directoriesButton.setOnClickListener { toggleDirectoriesPane() }
+        currentDir.setOnClickListener { toggleDirectoriesPane() }
 
         settingsBtn.setOnClickListener { view ->
             val popupView = layoutInflater.inflate(R.layout.popup_topbar, null)
@@ -623,6 +612,20 @@ class MainActivity : CsActivity() {
         }
     }
 
+    private fun toggleDirectoriesPane() {
+        showDirs = !showDirs
+        if (showDirs) {
+            directoriesButton.setBackgroundColor(resources.getColor(BohioR.color.bg_2))
+            directoriesFragment.visibility = View.VISIBLE
+            filesFragment.visibility = View.GONE
+            refreshFavorites()
+        } else {
+            directoriesButton.setBackgroundColor(Color.TRANSPARENT)
+            directoriesFragment.visibility = View.GONE
+            filesFragment.visibility = View.VISIBLE
+        }
+    }
+
     private fun refreshFavorites() {
         val list = mutableListOf<DirEntry>()
 
@@ -660,8 +663,6 @@ class MainActivity : CsActivity() {
                         }
                     } ?: return@forEach
                     val dir = File(path)
-                    val isAccessible = dir.canRead() || hasSafAccess(dir.absolutePath) || dir.exists()
-                    if (!isAccessible) return@forEach
                     val isUsb = vol.isRemovable &&
                             !path.contains("sd", ignoreCase = true) &&
                             !path.matches(Regex(".*/[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}(/.*)?"))
