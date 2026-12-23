@@ -96,6 +96,7 @@ class MainActivity : CsActivity() {
     private var fileSystemReady = false
     private var showDirs = false
     private var lastKnownUiScale: Float = -1f
+    private var lastDisplayedPath: String? = null
 
     private enum class ClipboardMode { COPY, MOVE }
 
@@ -708,7 +709,6 @@ class MainActivity : CsActivity() {
                     if (entry.isDirectory) {
                         fileManager.enter(entry)
                         collapseSearch()
-                        refreshList()
                     } else {
                         openFile(entry)
                     }
@@ -770,16 +770,33 @@ class MainActivity : CsActivity() {
         val query = currentSearchQuery
         val queryId = ++activeRefreshId
         val targetNode = fileManager.currentNode
+        val primaryRoot = Environment.getExternalStorageDirectory().absolutePath
+
+        if (lastDisplayedPath != targetNode.path) {
+            lastDisplayedPath = targetNode.path
+            val hasParent = !fileManager.isAtRoot || targetNode.path != primaryRoot
+            adapter.update(emptyList(), hasParent = hasParent)
+            currentFolderName.text = when {
+                targetNode.path == primaryRoot -> getString(R.string.dir_label_storage)
+                targetNode.name.isEmpty() -> getString(R.string.dir_label_root)
+                else -> targetNode.name
+            }
+        }
 
         runBackgroundTask(
             task = {
                 targetNode.listChildren(query, showHidden)
             },
+            onError = {
+                if (queryId != activeRefreshId || targetNode.path != fileManager.currentNode.path) {
+                    return@runBackgroundTask
+                }
+                Toast.makeText(this, R.string.toast_folder_load_failed, Toast.LENGTH_SHORT).show()
+            },
             onResult = { entries ->
                 if (queryId != activeRefreshId || targetNode.path != fileManager.currentNode.path) {
                     return@runBackgroundTask
                 }
-                val primaryRoot = Environment.getExternalStorageDirectory().absolutePath
                 val currentNode = fileManager.currentNode
                 val hasParent = !fileManager.isAtRoot || currentNode.path != primaryRoot
                 adapter.update(entries, hasParent = hasParent)

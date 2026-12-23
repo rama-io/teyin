@@ -40,6 +40,7 @@
 
     <!-- Toasts -->
     <string name="toast_storage_not_available">Storage is not available</string>
+    <string name="toast_folder_load_failed">Could not load folder</string>
     <string name="toast_folder_no_longer_exists">Folder no longer exists</string>
     <string name="toast_storage_no_longer_available">Storage is no longer available</string>
     <string name="toast_select_one_to_rename">Select exactly one item to rename</string>
