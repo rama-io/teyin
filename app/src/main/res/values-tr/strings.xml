@@ -46,6 +46,7 @@
     <!-- Toasts -->
     <string name="toast_storage_not_available">Depolama alanı mevcut değil</string>
     <string name="toast_folder_no_longer_exists">Klasör artık mevcut değil</string>
+    <string name="empty_folder">Bu klasör boş</string>
     <string name="toast_storage_no_longer_available">Depolama alanı artık mevcut değil</string>
     <string name="toast_select_one_to_rename">Yeniden adlandırmak için tam olarak bir öğe seç</string>
     <string name="toast_navigate_and_paste">Hedefe git ve yapıştır</string>

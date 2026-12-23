@@ -145,16 +145,48 @@
         android:baselineAligned="false"
         style="@style/VerticalListDivided">
 
-        <ListView
-            android:id="@+id/file_list"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            tools:ignore="Suspicious0dp,InefficientWeight,NestedWeights"
-            android:fillViewport="true"
-            android:focusableInTouchMode="false"
-            android:nestedScrollingEnabled="false"
-            style="@style/VerticalListDivided" />
+            android:layout_weight="1">
+
+            <ListView
+                android:id="@+id/file_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:ignore="InefficientWeight,NestedWeights"
+                android:fillViewport="true"
+                android:focusableInTouchMode="false"
+                android:nestedScrollingEnabled="false"
+                style="@style/VerticalListDivided" />
+
+            <LinearLayout
+                android:id="@+id/empty_state"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32sp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:src="@drawable/px_folder_open"
+                    android:alpha="0.5"
+                    android:contentDescription="@null"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:tint="@color/icon" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:text="@string/empty_folder"
+                    android:layout_marginTop="12dp"
+                    android:alpha="0.6"
+                    android:gravity="center"
+                    style="@style/Disclaimer" />
+            </LinearLayout>
+        </FrameLayout>
 
         <LinearLayout
             android:id="@+id/menu_bar"

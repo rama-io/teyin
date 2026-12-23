@@ -69,6 +69,7 @@ class MainActivity : CsActivity() {
     private lateinit var directoriesButton: FrameLayout
     private lateinit var directoriesFragment: LinearLayout
     private lateinit var filesFragment: LinearLayout
+    private lateinit var emptyState: View
     private lateinit var settingsBtn: FrameLayout
     private lateinit var currentDir: LinearLayout
     private lateinit var currentFolderName: TextView
@@ -205,6 +206,7 @@ class MainActivity : CsActivity() {
 
         directoriesFragment = findViewById(R.id.directories_fragment)
         filesFragment = findViewById(R.id.files_fragment)
+        emptyState = findViewById(R.id.empty_state)
         menuBar = findViewById(R.id.menu_bar)
         selectedCount = findViewById(R.id.selected_count)
         cancelSelectionBtn = findViewById(R.id.multi_select_cancel_button)
@@ -854,6 +856,7 @@ class MainActivity : CsActivity() {
             fileManager.init(rootDoc)
         }
 
+        emptyState.visibility = View.GONE
         val showHidden = prefs.getBoolean(BohioPrefsManager.FileKeys.SHOW_HIDDEN_FILES, false)
         val sort = prefs.getFileSort()
         val query = currentSearchQuery
@@ -889,6 +892,8 @@ class MainActivity : CsActivity() {
                 val currentNode = fileManager.currentNode
                 val hasParent = !fileManager.isAtRoot || currentNode.path != primaryRoot
                 adapter.update(entries, hasParent = hasParent)
+                emptyState.visibility =
+                    if (entries.isEmpty() && query.isBlank()) View.VISIBLE else View.GONE
 
                 val dirName = when {
                     currentNode.path == primaryRoot -> getString(R.string.dir_label_storage)

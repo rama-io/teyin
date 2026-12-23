@@ -35,6 +35,7 @@
     <!-- Toasts -->
     <string name="toast_storage_not_available">Speicher nicht verfügbar</string>
     <string name="toast_folder_no_longer_exists">Ordner existiert nicht mehr</string>
+    <string name="empty_folder">Dieser Ordner ist leer</string>
     <string name="toast_storage_no_longer_available">Speicher ist nicht mehr verfügbar</string>
     <string name="toast_select_one_to_rename">Wähle genau ein Element zum Umbenennen</string>
     <string name="toast_navigate_and_paste">Navigiere zum Ziel und füge ein</string>
