@@ -9,6 +9,9 @@
     <string name="toast_not_enough_space">Not enough space on destination</string>
     <string name="toast_saf_required">Grant write access to this storage</string>
     <string name="toast_saf_denied">Write access not granted</string>
+    <string name="dialog_saf_guidance_title">Storage Access</string>
+    <string name="dialog_saf_guidance_message">To browse all files, tap menu (⋮) → \"Show internal storage\", open the side drawer, and select your device storage.</string>
+    <string name="toast_saf_primary_required">Please select the root device storage</string>
     <string name="toast_dir_added">Folder added to favorites</string>
     <string name="toast_dir_exists">Already in favorites</string>
     <string name="toast_delete_success">Deleted</string>
@@ -18,8 +21,14 @@
     <string name="btn_about_teyin">About Teyin</string>
     <string name="btn_close">Close</string>
 
+    <string name="btn_continue">Continue</string>
     <!-- Checkbox -->
     <string name="checkbox_show_hidden_files">Show hidden files</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name (A-Z)</string>
+    <string name="sort_date_modified">Date modified (newest first)</string>
+    <string name="sort_size">Size (largest first)</string>
+    <string name="sort_type">Type (A-Z)</string>
 
     <!-- ContextMenu -->
     <string name="ctxmenu_rename">Rename</string>
@@ -36,10 +45,13 @@
 
     <!-- Toasts -->
     <string name="toast_storage_not_available">Storage is not available</string>
+    <string name="toast_folder_load_failed">Could not load folder</string>
     <string name="toast_folder_no_longer_exists">Folder no longer exists</string>
+    <string name="empty_folder">This folder is empty</string>
     <string name="toast_storage_no_longer_available">Storage is no longer available</string>
     <string name="toast_select_one_to_rename">Select exactly one item to rename</string>
     <string name="toast_navigate_and_paste">Navigate to destination and paste</string>
+    <string name="toast_share_no_file">No file to save</string>
     <string name="toast_no_app_to_open">No app can open this file</string>
     <string name="toast_storage_permission_required">Storage permission required</string>
     <string name="dir_label_root">Root</string>

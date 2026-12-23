@@ -9,6 +9,9 @@
     <string name="toast_not_enough_space">Nicht genug Speicherplatz am Zielort</string>
     <string name="toast_saf_required">Schreibzugriff für diesen Speicher gewähren</string>
     <string name="toast_saf_denied">Schreibzugriff nicht gewährt</string>
+    <string name="dialog_saf_guidance_title">Speicherzugriff</string>
+    <string name="dialog_saf_guidance_message">Um alle Dateien zu durchsuchen, tippe auf Menü (⋮) → \"Internen Speicher anzeigen\", öffne das Seitenmenü und wähle deinen Gerätespeicher aus.</string>
+    <string name="toast_saf_primary_required">Bitte wähle den Hauptspeicher des Geräts aus</string>
     <string name="toast_dir_added">Ordner zu Favoriten hinzugefügt</string>
     <string name="toast_dir_exists">Bereits in Favoriten</string>
     <string name="toast_delete_success">Gelöscht</string>
@@ -16,20 +19,40 @@
 
     <!-- Buttons -->
     <string name="btn_about_teyin">Über Teyin</string>
+    <string name="btn_close">Schließen</string>
 
+    <string name="btn_continue">Weiter</string>
     <!-- Checkbox -->
     <string name="checkbox_show_hidden_files">Versteckte Dateien anzeigen</string>
+    <string name="sort_by">Sortieren</string>
+    <string name="sort_name">Name (A-Z)</string>
+    <string name="sort_date_modified">Änderungsdatum (neueste zuerst)</string>
+    <string name="sort_size">Größe (größte zuerst)</string>
+    <string name="sort_type">Typ (A-Z)</string>
 
     <!-- ContextMenu -->
     <string name="ctxmenu_rename">Umbenennen</string>
+    <string name="altdescr_info">Info</string>
+    <string name="dialog_info_title">Info</string>
+    <string name="info_name">Name</string>
+    <string name="info_type">Typ</string>
+    <string name="info_type_file">Datei</string>
+    <string name="info_type_folder">Ordner</string>
+    <string name="info_size">Größe</string>
+    <string name="info_location">Speicherort</string>
+    <string name="info_modified">Geändert</string>
+    <string name="info_permissions">Berechtigungen</string>
 
     <!-- Toasts -->
     <string name="toast_storage_not_available">Speicher nicht verfügbar</string>
     <string name="toast_folder_no_longer_exists">Ordner existiert nicht mehr</string>
+    <string name="toast_folder_load_failed">Ordner konnte nicht geladen werden</string>
+    <string name="empty_folder">Dieser Ordner ist leer</string>
     <string name="toast_storage_no_longer_available">Speicher ist nicht mehr verfügbar</string>
     <string name="toast_select_one_to_rename">Wähle genau ein Element zum Umbenennen</string>
     <string name="toast_navigate_and_paste">Navigiere zum Ziel und füge ein</string>
     <string name="toast_no_app_to_open">Keine App kann diese Datei öffnen</string>
+    <string name="toast_share_no_file">Keine Datei zum Speichern</string>
     <string name="toast_storage_permission_required">Speicherberechtigung erforderlich</string>
     <string name="dir_label_root">Root</string>
     <string name="dir_label_storage">Speicher</string>

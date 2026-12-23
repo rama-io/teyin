@@ -14,7 +14,7 @@ android {
         applicationId = "com.rama.teyin"
         minSdk = 21
         targetSdk = 37
-        versionCode = 8
+        versionCode = 9
         versionName = "$currentYear.$versionCode"
     }
 
@@ -95,4 +95,5 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation("androidx.activity:activity-ktx:1.9.3")
     implementation(project(":bohio"))
+    testImplementation("junit:junit:4.13.2")
 }

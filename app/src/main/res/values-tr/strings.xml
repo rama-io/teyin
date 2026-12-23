@@ -9,6 +9,9 @@
     <string name="toast_not_enough_space">Hedefte yeterli alan yok</string>
     <string name="toast_saf_required">Bu depolama alanına yazma izni verin</string>
     <string name="toast_saf_denied">Yazma izni verilmedi</string>
+    <string name="dialog_saf_guidance_title">Depolama Erişimi</string>
+    <string name="dialog_saf_guidance_message">Tüm dosyalara göz atmak için menüye (⋮) → \"Dahili depolamayı göster\" seçeneğine dokunun, yan menüyü açın ve cihaz depolama alanınızı seçin.</string>
+    <string name="toast_saf_primary_required">Lütfen cihazın ana depolama alanını seçin</string>
     <string name="toast_dir_added">Klasör favorilere eklendi</string>
     <string name="toast_dir_exists">Zaten favorilerde</string>
     <string name="toast_delete_success">Silindi</string>
@@ -17,8 +20,14 @@
     <!-- Buttons -->
     <string name="btn_about_teyin">Teyin Hakkında</string>
 
+    <string name="btn_continue">Devam Et</string>
     <!-- Checkbox -->
     <string name="checkbox_show_hidden_files">Gizli dosyaları göster</string>
+    <string name="sort_by">Sırala</string>
+    <string name="sort_name">Ad (A-Z)</string>
+    <string name="sort_date_modified">Değiştirilme tarihi (en yeni önce)</string>
+    <string name="sort_size">Boyut (en büyük önce)</string>
+    <string name="sort_type">Tür (A-Z)</string>
 
     <!-- ContextMenu -->
     <string name="ctxmenu_rename">Yeniden Adlandır</string>
@@ -37,10 +46,13 @@
     <!-- Toasts -->
     <string name="toast_storage_not_available">Depolama alanı mevcut değil</string>
     <string name="toast_folder_no_longer_exists">Klasör artık mevcut değil</string>
+    <string name="toast_folder_load_failed">Klasör yüklenemedi</string>
+    <string name="empty_folder">Bu klasör boş</string>
     <string name="toast_storage_no_longer_available">Depolama alanı artık mevcut değil</string>
     <string name="toast_select_one_to_rename">Yeniden adlandırmak için tam olarak bir öğe seç</string>
     <string name="toast_navigate_and_paste">Hedefe git ve yapıştır</string>
     <string name="toast_no_app_to_open">Bu dosyayı açabilecek uygulama yok</string>
+    <string name="toast_share_no_file">Kaydedilecek dosya yok</string>
     <string name="toast_storage_permission_required">Depolama izni gerekli</string>
     <string name="dir_label_root">Kök</string>
     <string name="dir_label_storage">Depolama</string>

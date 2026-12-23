@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="16sp"
+    android:background="@color/bg_1"
+    android:orientation="vertical"
+    style="@style/VerticalListDivided">
+
+    <TextView
+        android:text="@string/sort_by"
+        style="@style/H2_center" />
+
+    <RadioGroup
+        android:id="@+id/sort_group"
+        style="@style/RadioGroup">
+
+        <RadioButton
+            android:id="@+id/sort_name"
+            android:text="@string/sort_name"
+            style="@style/Radio" />
+
+        <RadioButton
+            android:id="@+id/sort_date_modified"
+            android:text="@string/sort_date_modified"
+            style="@style/Radio" />
+
+        <RadioButton
+            android:id="@+id/sort_size"
+            android:text="@string/sort_size"
+            style="@style/Radio" />
+
+        <RadioButton
+            android:id="@+id/sort_type"
+            android:text="@string/sort_type"
+            style="@style/Radio" />
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/sort_cancel"
+        android:text="@string/btn_cancel"
+        style="@style/BTN1" />
+</LinearLayout>
