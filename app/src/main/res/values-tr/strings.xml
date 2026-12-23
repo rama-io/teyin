@@ -46,11 +46,13 @@
     <!-- Toasts -->
     <string name="toast_storage_not_available">Depolama alanı mevcut değil</string>
     <string name="toast_folder_no_longer_exists">Klasör artık mevcut değil</string>
+    <string name="toast_folder_load_failed">Klasör yüklenemedi</string>
     <string name="empty_folder">Bu klasör boş</string>
     <string name="toast_storage_no_longer_available">Depolama alanı artık mevcut değil</string>
     <string name="toast_select_one_to_rename">Yeniden adlandırmak için tam olarak bir öğe seç</string>
     <string name="toast_navigate_and_paste">Hedefe git ve yapıştır</string>
     <string name="toast_no_app_to_open">Bu dosyayı açabilecek uygulama yok</string>
+    <string name="toast_share_no_file">Kaydedilecek dosya yok</string>
     <string name="toast_storage_permission_required">Depolama izni gerekli</string>
     <string name="dir_label_root">Kök</string>
     <string name="dir_label_storage">Depolama</string>
